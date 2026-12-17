@@ -1,0 +1,18 @@
+@if (event(); as ev) {
+  <article class="details">
+    <a routerLink="/events">← Back to events</a>
+    <img [src]="ev.imageUrl" [alt]="ev.title" />
+    <h1>{{ ev.title }}</h1>
+    <p><strong>Category:</strong> {{ ev.category }}</p>
+    <p><strong>Date:</strong> {{ ev.date | date:'fullDate' }}</p>
+    <p><strong>Place:</strong> {{ ev.place }}</p>
+    <p><strong>Price:</strong> {{ ev.price === 0 ? 'Free' : (ev.price | currency:'USD') }}</p>
+    <p>{{ ev.description }}</p>
+  </article>
+} @else {
+  <div class="not-found">
+    <h2>Event not found</h2>
+    <p>The event you are looking for does not exist.</p>
+    <a routerLink="/events">Back to events</a>
+  </div>
+}

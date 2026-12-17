@@ -1,0 +1,23 @@
+<section class="toolbar">
+  <div class="filters">
+    @for (cat of categories; track cat) {
+      <button
+        (click)="selectCategory(cat)"
+        [class.active]="selectedCategory() === cat">
+        {{ cat }}
+      </button>
+    }
+  </div>
+  <div class="fav-counter">Favorites: {{ favoritesCount() }}</div>
+</section>
+
+<section class="grid">
+  @for (event of filteredEvents(); track event.id) {
+    <app-event-card
+      [event]="event"
+      [isFavorite]="isFavorite(event.id)"
+      (favoriteToggle)="toggleFavorite($event)" />
+  } @empty {
+    <p class="empty-state">No events available</p>
+  }
+</section>
